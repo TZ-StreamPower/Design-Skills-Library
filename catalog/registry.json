@@ -1,0 +1,103 @@
+{
+  "version": "0.1.0",
+  "skills": [
+    {
+      "id": "hallmark",
+      "source": "https://github.com/Nutlope/hallmark",
+      "status": "pending-review",
+      "commit": null,
+      "license": null,
+      "path": null
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "status": "pending-review",
+      "commit": null,
+      "license": null,
+      "path": null
+    },
+    {
+      "id": "taste-skill",
+      "source": "https://github.com/Leonxlnx/taste-skill",
+      "status": "pending-review",
+      "commit": null,
+      "license": null,
+      "path": null
+    },
+    {
+      "id": "scroll-world",
+      "source": "https://github.com/oso95/scroll-world",
+      "status": "pending-review",
+      "commit": null,
+      "license": null,
+      "path": null
+    },
+    {
+      "id": "jakub-skills",
+      "source": "https://github.com/jakubkrehel/skills",
+      "status": "pending-review",
+      "commit": null,
+      "license": null,
+      "path": null
+    },
+    {
+      "id": "frontend-slides",
+      "source": "https://github.com/zarazhangrui/frontend-slides",
+      "status": "pending-review",
+      "commit": null,
+      "license": null,
+      "path": null
+    },
+    {
+      "id": "diagram-design",
+      "source": "https://github.com/cathrynlavery/diagram-design",
+      "status": "pending-review",
+      "commit": null,
+      "license": null,
+      "path": null
+    },
+    {
+      "id": "archify",
+      "source": "https://github.com/tt-a1i/archify",
+      "status": "pending-review",
+      "commit": null,
+      "license": null,
+      "path": null
+    },
+    {
+      "id": "website-cloner",
+      "source": "https://github.com/JCodesMore/ai-website-cloner-template",
+      "status": "pending-review",
+      "commit": null,
+      "license": null,
+      "path": null
+    },
+    {
+      "id": "stitch-skills",
+      "source": "https://github.com/google-labs-code/stitch-skills",
+      "status": "pending-review",
+      "commit": null,
+      "license": null,
+      "path": null
+    },
+    {
+      "id": "personal-design-language",
+      "source": "local",
+      "status": "local-ready",
+      "path": "skills/personal-design-language"
+    },
+    {
+      "id": "accessibility-first",
+      "source": "local",
+      "status": "local-ready",
+      "path": "skills/accessibility-first"
+    },
+    {
+      "id": "research-visualization",
+      "source": "local",
+      "status": "local-ready",
+      "path": "skills/research-visualization"
+    }
+  ]
+}

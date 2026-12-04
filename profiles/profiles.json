@@ -1,0 +1,94 @@
+{
+  "academic-dashboard": {
+    "skills": [
+      "personal-design-language",
+      "ui-ux-pro-max",
+      "jakub-skills"
+    ],
+    "keywords": [
+      "dashboard",
+      "academic",
+      "literature",
+      "research platform",
+      "管理平台",
+      "仪表盘"
+    ]
+  },
+  "minimal-app": {
+    "skills": [
+      "personal-design-language",
+      "taste-skill",
+      "jakub-skills"
+    ],
+    "keywords": [
+      "swiftui",
+      "typewriter",
+      "minimal app",
+      "mobile",
+      "微交互",
+      "移动端"
+    ]
+  },
+  "accessible-interface": {
+    "skills": [
+      "accessibility-first",
+      "personal-design-language",
+      "ui-ux-pro-max",
+      "archify"
+    ],
+    "keywords": [
+      "aac",
+      "cores3",
+      "esp32",
+      "accessibility",
+      "无障碍",
+      "肌电"
+    ]
+  },
+  "research-visualization": {
+    "skills": [
+      "research-visualization",
+      "diagram-design",
+      "archify",
+      "frontend-slides"
+    ],
+    "keywords": [
+      "diagram",
+      "presentation",
+      "svg",
+      "research report",
+      "图解",
+      "论文",
+      "汇报"
+    ]
+  },
+  "creative-web": {
+    "skills": [
+      "personal-design-language",
+      "hallmark",
+      "taste-skill",
+      "scroll-world"
+    ],
+    "keywords": [
+      "portfolio",
+      "creative web",
+      "landing page",
+      "作品集",
+      "创意网页"
+    ]
+  },
+  "reference-driven-design": {
+    "skills": [
+      "personal-design-language",
+      "website-cloner",
+      "stitch-skills",
+      "jakub-skills"
+    ],
+    "keywords": [
+      "reference",
+      "claude console",
+      "复刻",
+      "视觉参考"
+    ]
+  }
+}
