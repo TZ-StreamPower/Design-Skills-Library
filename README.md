@@ -1,4 +1,4 @@
-# Design Skills Library · v0.2.0
+# Design Skills Library · v0.3.0
 Central, task-based skill selection for AI-assisted design. Windows-first, Python 3.9+ (standard library only). No API keys or paid model calls.
 
 ## Quick start
@@ -34,6 +34,8 @@ python scripts/dsl.py memory load my-project RECORD_ID
 ```
 
 The default store is `.dsl-memory/` beside this README and is ignored by Git. Set `DSL_MEMORY_ROOT` to the same private directory for agents that use separate checkouts. See the [development memory guide](docs/development-memory.md) for record fields, storage details and a reusable `AGENTS.md` section.
+
+For work across repositories, use [cross-project integration](docs/cross-project-integration.md) to capture Git evidence, assign branches, resume checkpoints and load selected records within a context budget. Git is required for Git capture and branch validation. The library still uses only Python standard-library modules.
 
 ## Upstream policy
 Ten candidate repositories are recorded from the initial shortlist. Their availability, licenses, actual skill names, content, pinned commits and compatibility are not verified by this scaffold. They remain pending-review and cannot be installed by the CLI. Before enabling any external skill, confirm the URL, inspect the exact commit and all referenced files, check licensing and redistribution, audit commands and network access, and test in isolation. Do not treat repository popularity as a safety signal. Upstream update/sync automation is deferred until a reviewed manifest exists.

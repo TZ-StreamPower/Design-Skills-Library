@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — Cross-project integration
+
+- Added local Git snapshots and private review drafts with separate fields for agent summaries and attributed human feedback.
+- Added scoped cross-project search and byte-bounded context packages for explicitly selected record IDs.
+- Added a branch task registry with exclusive claims, checkpoint and resume commands, transfers, releases and manual resource allocations.
+- Added reusable onboarding templates and integration tests. Preserved the v0.2.0 record format and CLI commands.
+
 ## 0.2.0 — Development Memory & Project Context
 
 - Added a local multi-project registry and append-only reviews, design decisions and handoffs with agent attribution, feedback, rejected alternatives, lessons and verification evidence.

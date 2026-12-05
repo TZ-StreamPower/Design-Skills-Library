@@ -13,6 +13,7 @@ from pathlib import Path
 PROJECT_ID = re.compile(r'[a-z0-9][a-z0-9_-]{0,62}')
 RECORD_ID = re.compile(r'[a-f0-9]{32}')
 KINDS = ('review', 'decision', 'handoff')
+INDEX_KINDS = (*KINDS, 'git-evidence', 'review-draft')
 LIST_FIELDS = (
     'feedback', 'rejected_alternatives', 'lessons', 'verification', 'next_steps',
 )
@@ -75,6 +76,10 @@ def page(items, limit, offset):
             'items': items[offset:end]}
 
 
+def newest_first(previews):
+    return sorted(previews, key=lambda entry: (entry['created_at'], entry['id']), reverse=True)
+
+
 class MemoryStore:
     def __init__(self, root):
         self.root = Path(root).expanduser().resolve()
@@ -99,11 +104,13 @@ class MemoryStore:
         return entry
 
     def projects(self, limit=10, offset=0):
-        root = self.root / 'projects'
-        paths = sorted(root.glob('project-*/project.json'))
+        paths = self.project_paths()
         result = page(paths, limit, offset)
         result['items'] = [read_json(path) for path in result['items']]
         return result
+
+    def project_paths(self):
+        return sorted((self.root / 'projects').glob('project-*/project.json'))
 
     def record_dir(self, project):
         path = self.project_path(project)
@@ -112,21 +119,28 @@ class MemoryStore:
         return path.parent / 'records'
 
     def record(self, project, kind, agent, payload):
-        directory = self.record_dir(project)
         if kind not in KINDS:
             raise ValueError(f'Unknown record kind: {kind}')
+        return self.append_record(project, kind, agent, record_payload(payload))
+
+    def append_record(self, project, kind, agent, fields):
+        directory = self.record_dir(project)
         entry = {
             'id': uuid.uuid4().hex,
             'project': project,
             'kind': kind,
             'created_at': datetime.now(timezone.utc).isoformat(timespec='microseconds'),
             'agent': bounded_text(agent, 'agent', 80),
-            **record_payload(payload),
+            **fields,
         }
         create_json(directory / (entry['id'] + '.json'), entry)
         return {field: entry[field] for field in PREVIEW_FIELDS}
 
     def index(self, project, kind=None, query=None, limit=10, offset=0):
+        previews = self.record_previews(project, kind, query)
+        return {'project': project, **page(newest_first(previews), limit, offset)}
+
+    def record_previews(self, project, kind=None, query=None):
         directory = self.record_dir(project)
         terms = query.casefold().split() if query is not None else []
         if query is not None and not terms:
@@ -138,15 +152,16 @@ class MemoryStore:
                 continue
             if terms:
                 searchable = [entry[field] for field in ('summary', 'agent', 'kind')]
-                searchable.append(entry.get('details', ''))
-                for field in ('tags', *LIST_FIELDS):
+                searchable.extend(entry.get(field, '') for field in ('details', 'agent_summary'))
+                for field in ('tags', 'human_feedback', *LIST_FIELDS):
                     searchable.extend(entry.get(field, []))
+                evidence = entry.get('git_evidence', {})
+                searchable.extend(evidence.get(field) or '' for field in ('branch', 'head', 'base'))
                 haystack = '\n'.join(searchable).casefold()
                 if any(term not in haystack for term in terms):
                     continue
             previews.append({field: entry[field] for field in PREVIEW_FIELDS})
-        previews.sort(key=lambda entry: (entry['created_at'], entry['id']), reverse=True)
-        return {'project': project, **page(previews, limit, offset)}
+        return previews
 
     def load(self, project, record_id):
         if not RECORD_ID.fullmatch(record_id):
@@ -184,14 +199,14 @@ def add_commands(commands, default_store):
 
     index = sub.add_parser('index', help='List compact record previews, newest first')
     index.add_argument('project')
-    index.add_argument('--kind', choices=KINDS)
+    index.add_argument('--kind', choices=INDEX_KINDS)
     add_pagination(index)
     index.set_defaults(run=lambda a: MemoryStore(a.store).index(a.project, a.kind, limit=a.limit, offset=a.offset))
 
     search = sub.add_parser('search', help='Find record previews matching all query terms')
     search.add_argument('project')
     search.add_argument('query')
-    search.add_argument('--kind', choices=KINDS)
+    search.add_argument('--kind', choices=INDEX_KINDS)
     add_pagination(search)
     search.set_defaults(run=lambda a: MemoryStore(a.store).index(a.project, a.kind, a.query, a.limit, a.offset))
 
@@ -199,6 +214,7 @@ def add_commands(commands, default_store):
     load.add_argument('project')
     load.add_argument('record_id')
     load.set_defaults(run=lambda a: MemoryStore(a.store).load(a.project, a.record_id))
+    return sub
 
 
 def add_pagination(parser):
