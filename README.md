@@ -1,4 +1,4 @@
-# Design Skills Library · v0.1.0 scaffold
+# Design Skills Library · v0.2.0
 Central, task-based skill selection for AI-assisted design. Windows-first, Python 3.9+ (standard library only). No API keys or paid model calls.
 
 ## Quick start
@@ -22,8 +22,21 @@ Dry-run by default. Existing different files are never overwritten. The scaffold
 
 For other agents, use their documented skill directory or explicitly provide the route's SKILL.md paths. Native discovery and Windows PowerShell integration need testing on the target machine. For project integration, add the relevant routing instruction from AGENTS.md to the existing project's agent instructions without replacing its rules.
 
+## Development memory
+
+Register projects in one local store. Agents can record reviews, design decisions and handoffs, search for relevant entries and read individual records when needed.
+
+```sh
+python scripts/dsl.py memory register my-project --name "My project"
+python scripts/dsl.py memory index my-project --limit 3
+python scripts/dsl.py memory search my-project "storage migration" --limit 3
+python scripts/dsl.py memory load my-project RECORD_ID
+```
+
+The default store is `.dsl-memory/` beside this README and is ignored by Git. Set `DSL_MEMORY_ROOT` to the same private directory for agents that use separate checkouts. See the [development memory guide](docs/development-memory.md) for record fields, storage details and a reusable `AGENTS.md` section.
+
 ## Upstream policy
 Ten candidate repositories are recorded from the initial shortlist. Their availability, licenses, actual skill names, content, pinned commits and compatibility are not verified by this scaffold. They remain pending-review and cannot be installed by the CLI. Before enabling any external skill, confirm the URL, inspect the exact commit and all referenced files, check licensing and redistribution, audit commands and network access, and test in isolation. Do not treat repository popularity as a safety signal. Upstream update/sync automation is deferred until a reviewed manifest exists.
 
 ## Version scope
-No dashboard, automatic install, model usage tracking, network calls or upstream content redistribution. Keyword routing is intentionally conservative; use explicit profiles for ambiguous requests. The default skill budget is two; this is a policy, not a measured token saving. No remote push has been performed by this package.
+The library runs locally with the Python standard library. It has no API service, database, dashboard, automatic install, model usage tracking or upstream content redistribution. Keyword routing is intentionally conservative. Use explicit profiles for ambiguous requests. The default skill budget is two.

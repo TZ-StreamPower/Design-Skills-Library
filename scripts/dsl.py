@@ -1,9 +1,12 @@
-"""Local, deterministic design skill router and non-overwriting installer."""
+"""Local design skill routing, installation and development memory."""
 import argparse
 import hashlib
 import json
 import shutil
+import sys
 from pathlib import Path
+
+import development_memory
 
 ROOT = Path(__file__).resolve().parents[1]
 REG = {x['id']: x for x in json.loads((ROOT/'catalog/registry.json').read_text(encoding='utf-8'))['skills']}
@@ -48,9 +51,14 @@ def main():
     sub.add_parser('list'); sub.add_parser('profiles')
     r=sub.add_parser('route'); r.add_argument('--task',default='');r.add_argument('--profile',choices=PROFILES);r.add_argument('--budget',type=int,default=2)
     i=sub.add_parser('install');i.add_argument('skill',choices=REG);i.add_argument('--destination',required=True);i.add_argument('--apply',action='store_true')
+    development_memory.add_commands(sub, ROOT / '.dsl-memory')
     a=p.parse_args()
     try:
-        result={'list':lambda:list(REG.values()),'profiles':lambda:PROFILES,'route':lambda:route(a.task,a.profile,a.budget),'install':lambda:install(a.skill,a.destination,a.apply)}[a.command]()
+        if a.command == 'memory':
+            result = a.run(a)
+            sys.stdout.reconfigure(encoding='utf-8')
+        else:
+            result={'list':lambda:list(REG.values()),'profiles':lambda:PROFILES,'route':lambda:route(a.task,a.profile,a.budget),'install':lambda:install(a.skill,a.destination,a.apply)}[a.command]()
     except (ValueError,OSError) as e:
         p.error(str(e))
     print(json.dumps(result,ensure_ascii=False,indent=2))
